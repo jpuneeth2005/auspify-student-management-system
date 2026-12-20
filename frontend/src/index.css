@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-hud-bg dark:text-slate-100;
+  }
+
+  /* Smooth custom scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 9999px;
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.6);
+  }
+}
+
+@layer components {
+  /* Subtle architectural grid backdrop */
+  .hud-grid-bg {
+    background-color: #f8fafc;
+    background-image:
+      linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+      radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.08), transparent 55%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+  }
+
+  .dark .hud-grid-bg {
+    background-color: #070b14;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+      radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.14), transparent 55%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+  }
+
+  /* Chamfered-corner HUD cards */
+  .hud-card {
+    position: relative;
+    clip-path: polygon(
+      14px 0,
+      100% 0,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      0 100%,
+      0 14px
+    );
+    @apply border border-slate-200/90 bg-white/90 shadow-sm backdrop-blur-md transition-all duration-300 dark:border-hud-border dark:bg-hud-surface/90 dark:shadow-hud-glow;
+  }
+
+  .hud-card-sm {
+    position: relative;
+    clip-path: polygon(
+      10px 0,
+      100% 0,
+      100% calc(100% - 10px),
+      calc(100% - 10px) 100%,
+      0 100%,
+      0 10px
+    );
+    @apply border border-slate-200/90 bg-white/90 backdrop-blur-md transition-all duration-200 dark:border-hud-border dark:bg-hud-elevated/85;
+  }
+
+  .hud-chamfer-btn {
+    clip-path: polygon(
+      8px 0,
+      100% 0,
+      100% calc(100% - 8px),
+      calc(100% - 8px) 100%,
+      0 100%,
+      0 8px
+    );
+  }
+
+  /* Glowing status indicator pills */
+  .status-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider transition-all;
+  }
+
+  .status-pill-active {
+    @apply status-pill border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300;
+    box-shadow: 0 0 12px -2px rgba(16, 185, 129, 0.35);
+  }
+
+  .status-pill-probation {
+    @apply status-pill border-amber-500/40 bg-amber-500/10 text-amber-700 dark:border-amber-400/35 dark:bg-amber-500/15 dark:text-amber-300;
+    box-shadow: 0 0 12px -2px rgba(245, 158, 11, 0.35);
+  }
+
+  .status-pill-alumni {
+    @apply status-pill border-sky-500/40 bg-sky-500/10 text-sky-700 dark:border-cyan-400/35 dark:bg-cyan-500/15 dark:text-cyan-300;
+    box-shadow: 0 0 12px -2px rgba(6, 182, 212, 0.35);
+  }
+
+  .status-pill-debarred {
+    @apply status-pill border-rose-500/40 bg-rose-500/10 text-rose-700 dark:border-rose-400/35 dark:bg-rose-500/15 dark:text-rose-300;
+    box-shadow: 0 0 12px -2px rgba(244, 63, 94, 0.38);
+  }
+}

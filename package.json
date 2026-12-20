@@ -1,0 +1,11 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Student Management System monorepo",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend start",
+    "seed:backend": "npm --prefix backend run seed"
+  }
+}
